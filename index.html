@@ -8,30 +8,40 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>StudyDev Courses</title>
+    <title>StudyDev Course Cards</title>
 
     <style>
+        /* Universal Selector */
         * {
             box-sizing: border-box;
         }
 
+        /* Element Selector */
         body {
             margin: 0;
             min-height: 100vh;
+            color: white;
+            font-family: Arial, sans-serif;
+
             background:
                 radial-gradient(
-                    circle at 20% 20%,
-                    hsl(224, 71%, 65%),
-                    transparent 35%
+                    circle at 10% 10%,
+                    #5576bd,
+                    transparent 38%
                 ),
                 radial-gradient(
-                    circle at 85% 80%,
-                    #182b15,
-                    transparent 35%
+                    circle at 90% 90%,
+                    #16351e,
+                    transparent 32%
                 ),
                 #070815;
+        }
 
-            color: white;
+        /* Grouping Selector */
+        h1,
+        h2,
+        h3,
+        p {
             font-family: Arial, sans-serif;
         }
 
@@ -39,7 +49,7 @@
             width: 100%;
             max-width: 1500px;
             margin: auto;
-            padding: 65px 45px 35px;
+            padding: 60px 35px 35px;
         }
 
         /* Header */
@@ -50,27 +60,21 @@
 
         .logo {
             margin: 0;
-            font-size: 45px;
+            color: #ff7e86;
+            font-size: 48px;
             font-weight: bold;
-            background: linear-gradient(
-                90deg,
-                #ff8181,
-                #d76f71
-            );
-
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
         }
 
-        .logo-icon {
-            color: #ff8198;
+        /* Descendant Selector */
+        .logo span {
+            margin-right: 8px;
         }
 
         .subtitle {
-            margin: 12px 0 0;
-            color: #85948e;
-            font-size: 23px;
+            margin: 14px 0 0;
+            color: #929b91;
+            font-size: 25px;
+            font-weight: bold;
             letter-spacing: 1px;
         }
 
@@ -87,62 +91,68 @@
             align-items: center;
             height: 65px;
             padding: 0 30px;
-            border: 1px solid #323447;
+
+            border: 1px solid #34364a;
             border-radius: 35px;
-            background-color: rgba(26, 28, 46, 0.75);
+            background-color: rgba(22, 24, 43, 0.9);
         }
 
         .search-icon {
-            margin-right: 13px;
-            color: #737482;
-            font-size: 22px;
+            margin-right: 15px;
+            color: #77809b;
+            font-size: 25px;
         }
 
-        .search-box input {
+        /* ID Selector */
+        #course-search {
             width: 100%;
             border: none;
             outline: none;
             background-color: transparent;
             color: white;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: bold;
         }
 
-        .search-box input::placeholder {
-            color: #686977;
+        #course-search::placeholder {
+            color: #71778e;
         }
 
         .search-box:focus-within {
             border-color: #9181ff;
-            box-shadow: 0 0 15px rgba(145, 129, 255, 0.3);
+            box-shadow: 0 0 18px rgba(145, 129, 255, 0.3);
         }
 
-        /* Course Cards */
+        /* ID Selector សម្រាប់ Cards */
 
-        .courses {
+        #courses {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 42px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 40px;
         }
+
+        /* Class Selector */
 
         .course-card {
             display: flex;
             flex-direction: column;
-            min-height: 625px;
+            min-height: 650px;
             padding: 42px;
-            border: 1px solid #303143;
-            border-radius: 26px;
-            background-color: rgba(24, 25, 43, 0.88);
+
+            border: 1px solid #35374b;
+            border-radius: 27px;
+            background-color: rgba(24, 25, 45, 0.95);
+
             transition: 0.3s;
         }
 
         .course-card:hover {
             transform: translateY(-8px);
-            border-color: #565875;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+            border-color: #686b89;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
         }
 
-        /* Triangle and Badge */
+        /* ផ្នែកត្រីកោណ និង Badge */
 
         .card-top {
             position: relative;
@@ -153,158 +163,169 @@
         }
 
         .course-triangle {
-            width: 95px;
-            height: 85px;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding-top: 25px;
+
+            width: 120px;
+            height: 105px;
+            padding-top: 30px;
+
             clip-path: polygon(
                 50% 0%,
                 0% 100%,
                 100% 100%
             );
 
-            font-size: 24px;
+            font-size: 28px;
             font-weight: bold;
         }
 
         .html-triangle {
-            background-color: #493047;
-            color: #dcff3e;
+            background-color: #553951;
+            color: #d8ff24;
         }
 
         .css-triangle {
-            background-color: #302d70;
-            color: #82fffd;
+            background-color: #40398e;
+            color: #71fff5;
         }
 
         .js-triangle {
-            background-color: #493f48;
-            color: #645cff;
+            background-color: #574d52;
+            color: #665bff;
         }
+
+        /* Badge */
 
         .badge {
             position: absolute;
             top: 0;
             right: 0;
-            padding: 8px 17px;
-            border-radius: 20px;
-            font-size: 14px;
+
+            padding: 9px 21px;
+            border-radius: 25px;
+
+            font-size: 15px;
             font-weight: bold;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
 
         .popular {
-            border: 1px solid #674740;
-            background-color: rgba(240, 116, 48, 0.15);
-            color: #fa994c;
+            border: 1px solid #7b554b;
+            background-color: rgba(213, 99, 58, 0.2);
+            color: #ff984e;
         }
 
         .trending {
-            border: 1px solid #45416f;
-            background-color: rgba(108, 88, 230, 0.16);
-            color: #a18aff;
+            border: 1px solid #4e477f;
+            background-color: rgba(101, 83, 214, 0.2);
+            color: #a48aff;
         }
 
         .new {
-            border: 1px solid #5e5436;
-            background-color: rgba(234, 181, 43, 0.15);
-            color: #f6c942;
+            border: 1px solid #685a2c;
+            background-color: rgba(217, 167, 34, 0.18);
+            color: #ffcf3b;
         }
 
-        /* Course Content */
+        /* Child Selector */
 
-        .course-card h2 {
+        .course-card > .course-title {
             width: 100%;
-            margin: 25px 0 24px;
+            margin: 32px 0 25px;
+            color: white;
             text-align: center;
-            font-size: 35px;
+            font-size: 38px;
         }
 
         .description {
-            min-height: 125px;
+            min-height: 160px;
             margin: 0;
-            color: #999aa8;
-            font-size: 19px;
-            line-height: 1.6;
+            color: #adaebe;
+            font-size: 18px;
+            line-height: 1.7;
         }
 
-        /* Teacher Information */
+        /* Lecturer */
 
-        .teacher {
+        .lecturer {
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            gap: 10px;
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #303143;
+
+            gap: 12px;
+            margin-top: 25px;
+            padding-top: 25px;
+
+            border-top: 1px solid #35374b;
         }
 
-        .icon {
+        .lecturer-icon {
             display: flex;
-            align-items: center;
             justify-content: center;
-            width: 47px;
-            height: 47px;
-            margin: 0;
-            border-radius: 0;
+            align-items: center;
+
+            width: 58px;
+            height: 58px;
+
             color: white;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: bold;
             flex-shrink: 0;
         }
 
         .html-icon {
-            background-color: #29ee57;
+            background-color: #1bea56;
         }
 
         .css-icon {
-            background-color: #ef57e7;
+            background-color: #dc48d9;
         }
 
         .js-icon {
-            background-color: #ed2998;
+            background-color: #ed1d91;
         }
 
-        .teacher-info {
-            margin: 0;
-        }
+        /* Descendant Selectors */
 
-        .teacher-name {
-            margin: 0 0 5px;
+        .lecturer-info h3 {
+            margin: 0 0 6px;
+            color: white;
             font-size: 17px;
-            font-weight: bold;
         }
 
-        .teacher-job {
+        .lecturer-info p {
             margin: 0;
-            color: #7d7e8c;
+            color: #858696;
             font-size: 15px;
         }
 
-        /* Note Box */
+        /* Note Input */
 
         .note-box {
             display: flex;
             align-items: center;
-            height: 55px;
+
+            height: 60px;
             margin-top: 35px;
             padding: 0 20px;
-            border: 1px solid #2d2e3d;
-            border-radius: 15px;
-            background-color: rgba(10, 11, 22, 0.55);
+
+            border: 1px solid #303247;
+            border-radius: 17px;
+            background-color: rgba(9, 10, 22, 0.75);
         }
 
         .note-icon {
-            margin-right: 10px;
-            color: #737482;
-            font-size: 16px;
+            margin-right: 12px;
+            color: #74778b;
+            font-size: 17px;
         }
 
-        .note-box input {
+        /* Attribute Selector */
+
+        input[type="text"] {
             width: 100%;
             border: none;
             outline: none;
@@ -313,28 +334,36 @@
             font-size: 16px;
         }
 
-        .note-box input::placeholder {
-            color: #686977;
+        input[type="text"]::placeholder {
+            color: #73768a;
         }
 
-        /* Learn More Buttons */
+        /* Element Selector */
 
-        .learn-button {
-            display: block;
+        button {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Buttons */
+
+        .btn {
             width: 100%;
             margin-top: 22px;
-            padding: 18px;
-            border-radius: 15px;
+            padding: 17px;
+
+            border: none;
+            border-radius: 14px;
+
             color: white;
-            text-align: center;
-            text-decoration: none;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
+
+            cursor: pointer;
             transition: 0.3s;
         }
 
-        .learn-button:hover {
-            filter: brightness(1.12);
+        .btn:hover {
+            filter: brightness(1.15);
             transform: translateY(-2px);
         }
 
@@ -361,28 +390,28 @@
                 #eca631
             );
 
-            color: #191919;
+            color: #171717;
         }
 
         /* Footer */
 
         .footer {
-            margin-top: 100px;
-            color: #575866;
+            margin-top: 80px;
+            color: #676979;
             text-align: center;
-            font-size: 17px;
+            font-size: 16px;
         }
 
         /* Tablet */
 
         @media screen and (max-width: 1050px) {
-            .courses {
-                grid-template-columns: repeat(2, 1fr);
+            #courses {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .course-card:last-child {
+            .js-card {
                 grid-column: 1 / 3;
-                width: 50%;
+                width: calc(50% - 20px);
                 margin: auto;
             }
         }
@@ -395,39 +424,52 @@
             }
 
             .logo {
-                font-size: 37px;
+                font-size: 38px;
             }
 
             .subtitle {
-                font-size: 19px;
+                font-size: 20px;
             }
 
             .search-area {
                 margin: 40px auto;
             }
 
-            .courses {
+            #courses {
                 grid-template-columns: 1fr;
             }
 
-            .course-card,
-            .course-card:last-child {
+            .js-card {
                 grid-column: auto;
                 width: 100%;
+            }
+
+            .course-card {
                 min-height: auto;
                 padding: 28px;
             }
 
-            .course-card h2 {
-                font-size: 29px;
+            .course-card > .course-title {
+                font-size: 31px;
             }
 
             .description {
                 min-height: auto;
             }
 
+            .badge {
+                padding: 7px 12px;
+                font-size: 11px;
+            }
+
+            .course-triangle {
+                width: 100px;
+                height: 90px;
+                padding-top: 25px;
+            }
+
             .footer {
-                margin-top: 60px;
+                margin-top: 55px;
             }
         }
     </style>
@@ -442,17 +484,17 @@
         <header class="header">
 
             <h1 class="logo">
-                <span class="logo-icon">✦</span>
+                <span>✦</span>
                 StudyDev
             </h1>
 
-            <h3 class="subtitle">
+            <p class="subtitle">
                 Learn Web Development
-            </h3>
+            </p>
 
         </header>
 
-        <!-- Search -->
+        <!-- Search Box -->
 
         <div class="search-area">
 
@@ -462,6 +504,7 @@
 
                 <input
                     type="search"
+                    id="course-search"
                     placeholder="Search courses..."
                 >
 
@@ -471,11 +514,11 @@
 
         <!-- Course Cards -->
 
-        <section class="courses">
+        <section id="courses">
 
             <!-- HTML Card -->
 
-            <article class="course-card">
+            <article class="course-card html-card">
 
                 <div class="card-top">
 
@@ -489,7 +532,9 @@
 
                 </div>
 
-                <h2>HTML</h2>
+                <h2 class="course-title">
+                    HTML
+                </h2>
 
                 <p class="description">
                     Learn the foundation of every website.
@@ -497,22 +542,15 @@
                     accessibility, and document structure.
                 </p>
 
-                <div class="teacher">
+                <div class="lecturer">
 
-                    <div class="icon html-icon">
+                    <div class="lecturer-icon html-icon">
                         D
                     </div>
 
-                    <div class="teacher-info">
-
-                        <p class="teacher-name">
-                            Darong DD
-                        </p>
-
-                        <p class="teacher-job">
-                            Senior Instructor
-                        </p>
-
+                    <div class="lecturer-info">
+                        <h3>Darong DD</h3>
+                        <p>Senior Instructor</p>
                     </div>
 
                 </div>
@@ -523,20 +561,24 @@
 
                     <input
                         type="text"
+                        name="html-note"
                         placeholder="Add a note..."
                     >
 
                 </div>
 
-                #
+                <button
+                    type="button"
+                    class="btn html-button"
+                >
                     Learn More →
-                </a>
+                </button>
 
             </article>
 
             <!-- CSS Card -->
 
-            <article class="course-card">
+            <article class="course-card css-card">
 
                 <div class="card-top">
 
@@ -550,7 +592,9 @@
 
                 </div>
 
-                <h2>CSS</h2>
+                <h2 class="course-title">
+                    CSS
+                </h2>
 
                 <p class="description">
                     Master CSS selectors, Flexbox, Grid,
@@ -558,22 +602,15 @@
                     Build beautiful and modern interfaces.
                 </p>
 
-                <div class="teacher">
+                <div class="lecturer">
 
-                    <div class="icon css-icon">
+                    <div class="lecturer-icon css-icon">
                         C
                     </div>
 
-                    <div class="teacher-info">
-
-                        <p class="teacher-name">
-                            CD Darong
-                        </p>
-
-                        <p class="teacher-job">
-                            Lead Designer
-                        </p>
-
+                    <div class="lecturer-info">
+                        <h3>CD Darong</h3>
+                        <p>Lead Designer</p>
                     </div>
 
                 </div>
@@ -584,20 +621,24 @@
 
                     <input
                         type="text"
+                        name="css-note"
                         placeholder="Add a note..."
                     >
 
                 </div>
 
-                #
+                <button
+                    type="button"
+                    class="btn css-button"
+                >
                     Learn More →
-                </a>
+                </button>
 
             </article>
 
             <!-- JavaScript Card -->
 
-            <article class="course-card">
+            <article class="course-card js-card">
 
                 <div class="card-top">
 
@@ -611,7 +652,9 @@
 
                 </div>
 
-                <h2>JavaScript</h2>
+                <h2 class="course-title">
+                    JavaScript
+                </h2>
 
                 <p class="description">
                     Dive into JavaScript fundamentals,
@@ -619,22 +662,15 @@
                     ES6+ features, and modern frameworks.
                 </p>
 
-                <div class="teacher">
+                <div class="lecturer">
 
-                    <div class="icon js-icon">
+                    <div class="lecturer-icon js-icon">
                         J
                     </div>
 
-                    <div class="teacher-info">
-
-                        <p class="teacher-name">
-                            Join Sina
-                        </p>
-
-                        <p class="teacher-job">
-                            Full-Stack Developer
-                        </p>
-
+                    <div class="lecturer-info">
+                        <h3>Join Sina</h3>
+                        <p>Full-Stack Developer</p>
                     </div>
 
                 </div>
@@ -645,14 +681,18 @@
 
                     <input
                         type="text"
+                        name="javascript-note"
                         placeholder="Add a note..."
                     >
 
                 </div>
 
-                #
+                <button
+                    type="button"
+                    class="btn js-button"
+                >
                     Learn More →
-                </a>
+                </button>
 
             </article>
 
